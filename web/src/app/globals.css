@@ -1,0 +1,129 @@
+/* TRUTAG Signal global styles. Tokens live in tokens.css (do not edit by hand).
+   Only the derived tokens below are added here; everything else uses tokens.css variables. */
+@import './tokens.css';
+
+:root {
+  /* Line heights not in tokens.css (from docs/04 type table). */
+  --lh-h1: 36px; --lh-h2: 28px; --lh-h3: 24px; --lh-display: 56px; --lh-overline: 14px;
+  /* KPI number 40/300 (docs/05 KPI card). */
+  --fs-kpi: 40px; --lh-kpi: 44px;
+  --form-max: 560px; --form-wide: 920px; --dialog-max: 480px; --page-max: 1440px; --public-max: 390px;
+  --dur-spin: 700ms;
+  --overlay: color-mix(in srgb, var(--bg) 72%, transparent);
+  /* Menus and dialogs get one soft shadow; cards never. */
+  --shadow-pop: 0 12px 32px color-mix(in srgb, var(--bg) 70%, transparent);
+  /* Tinted fills derived from tokens (pills, banners). */
+  --tint-brand: color-mix(in srgb, var(--brand) 16%, transparent);
+  --tint-danger: color-mix(in srgb, var(--danger) 14%, transparent);
+  --tint-warning: color-mix(in srgb, var(--warning) 16%, transparent);
+  --tint-muted: color-mix(in srgb, var(--muted) 16%, transparent);
+}
+[data-theme="light"] { --shadow-pop: 0 12px 32px color-mix(in srgb, var(--ink) 14%, transparent); --overlay: color-mix(in srgb, var(--ink) 40%, transparent); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 500; letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 500; letter-spacing: -0.005em; }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 600; }
+h1:focus { outline: none; }
+ul[class], ol[class] { padding: 0; list-style: none; }
+
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--green-text); }
+
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+svg { flex-shrink: 0; }
+table { border-collapse: separate; border-spacing: 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-6) 0; }
+code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95em; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+::selection { background: var(--tint-brand); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 2s !important; transition-duration: 0ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Minimal utilities (layout only) ---------- */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link { position: absolute; left: var(--space-4); top: -100px; z-index: 100; background: var(--surface); padding: var(--space-2) var(--space-4); border-radius: var(--radius); }
+.skip-link:focus { top: var(--space-4); }
+
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.stack-sm { display: flex; flex-direction: column; gap: var(--space-2); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--space-6); }
+.row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.grow { flex: 1 1 auto; min-width: 0; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-6); min-width: 0; }
+.card-flush { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; overflow: hidden; }
+.form { max-width: var(--form-max); display: flex; flex-direction: column; gap: var(--space-5); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.form-grid > .span-all { grid-column: 1 / -1; }
+/* Plain full-page messages (root 404, sign-in-area errors): same top bar as the sign-in pages: logo left, theme toggle right, 32px side margin (16px on phones). */
+.plain-page { min-height: 100dvh; display: flex; flex-direction: column; padding: var(--space-4) var(--space-8) var(--space-8); }
+.plain-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: var(--control-h-lg); }
+.form-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+
+.muted { color: var(--muted); }
+.green { color: var(--green-text); }
+.danger { color: var(--danger); }
+.warning { color: var(--warning); }
+.caption { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 500; }
+.label { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; }
+.body-lg { font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); }
+.overline { font-size: var(--fs-overline); line-height: var(--lh-overline); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.num { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.link-button { background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; cursor: pointer; }
+.link-button:hover { color: var(--green-text); }
+
+/* Keep wide content (code, long words) from pushing the page sideways. */
+.stack > *, .stack-sm > *, .stack-lg > *, .grid-2 > *, .form-grid > *, .kpi-grid > * { min-width: 0; }
+
+/* Content column is ~700px at laptop widths with the sidebar: four KPIs would cramp, so two per row until wide. */
+@media (max-width: 1180px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .form-grid, .grid-2 { grid-template-columns: 1fr; }
+  .plain-page { padding-inline: var(--space-4); }
+}
+@media (max-width: 760px) {
+  .card { padding: var(--space-5); }
+  .stack-lg { gap: var(--space-5); }
+  .grid-2 { gap: var(--space-4); }
+  .form-grid { gap: var(--space-4); }
+  .kpi-grid { gap: var(--space-3); }
+}
+@media (max-width: 480px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .form-actions > * { flex: 1 1 100%; }
+}
+
+/* Hide the Next.js dev-mode badge / issues overlay (only exists under `next dev`). */
+nextjs-portal { display: none !important; }

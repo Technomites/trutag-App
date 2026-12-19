@@ -1,0 +1,61 @@
+/* TRUTAG Signal design tokens. Generated from tokens.json. Dark is the default theme. */
+:root,
+[data-theme="dark"] {
+  --bg: #0B0204;
+  --surface: #1A1A1A;
+  --raised: #232121;
+  --line: #34302F;
+  --ink: #F6F7F4;
+  --muted: #A9A5A5;
+  --brand: #66B846;
+  --brand-hover: #7FC862;
+  --green-text: #7FC862;
+  --danger: #F2645E;
+  --warning: #E8B13A;
+  --on-brand: #0B0204;
+  --control-border: #706B6B; /* inputs, selects, checkboxes, outline buttons: 3:1+ */
+  --focus: #66B846;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #F6F7F4;
+  --surface: #FFFFFF;
+  --raised: #EEF0EB;
+  --line: #D6D3D3;
+  --ink: #141212;
+  --muted: #4A4747;
+  --brand: #66B846;
+  --brand-hover: #7FC862;
+  --green-text: #3F7A2A;
+  --danger: #B42F2A;
+  --warning: #8A5A00;
+  --on-brand: #0B0204;
+  --control-border: #858181;
+  --focus: #3F7A2A; /* #66B846 is only 2.3:1 on light */
+  color-scheme: light;
+}
+:root {
+  --font: Montserrat, system-ui, sans-serif;
+  --fs-caption: 12px;  --lh-caption: 16px;
+  --fs-label: 13px;    --lh-label: 18px;
+  --fs-body: 14px;     --lh-body: 21px;
+  --fs-body-lg: 16px;  --lh-body-lg: 24px;
+  --fs-overline: 11px;
+  --fs-h3: 18px; --fs-h2: 22px; --fs-h1: 30px; --fs-display: 52px; --fs-hero: 112px;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+
+  --radius: 8px; --radius-pill: 999px;
+  --control-h: 40px; --control-h-lg: 48px; --touch-min: 44px; --sidebar-w: 256px;
+
+  --dur-fast: 120ms; --dur-base: 200ms; --ease: cubic-bezier(.2,.7,.2,1);
+
+  --result-genuine: #66B846;
+  --result-not-genuine: #F2645E;
+  --result-link-used: #E7A43B;
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 2s !important; transition-duration: 0ms !important; }
+}

@@ -1,0 +1,133 @@
+/* App shells (console + dashboard sidebar, public column). Tokens only. */
+
+.app { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.withBanner { grid-template-rows: auto 1fr; }
+.withBanner .staffBanner { grid-column: 1 / -1; }
+
+.sidebar {
+  position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: var(--space-4);
+  background: var(--surface); border-right: 1px solid var(--line); padding: var(--space-5) var(--space-4) var(--space-4); overflow-y: auto;
+}
+.withBanner .sidebar { top: var(--banner-h, 0px); height: calc(100dvh - var(--banner-h, 0px)); }
+.brand { display: flex; flex-direction: column; gap: var(--space-3); padding: 0 var(--space-2); }
+.brandLink { display: inline-flex; width: fit-content; border-radius: var(--radius); }
+.context { display: flex; flex-direction: column; gap: 2px; }
+.contextLabel { font-size: var(--fs-overline); line-height: var(--lh-overline); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.contextLabelGreen { color: var(--green-text); }
+.contextName { font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.nav { display: flex; flex-direction: column; gap: var(--space-4); flex: 1 1 auto; }
+.navGroup { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.navHeading { padding: var(--space-2) var(--space-3) var(--space-1); font-size: var(--fs-overline); line-height: var(--lh-overline); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.navItem {
+  display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-h); padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius); color: var(--muted); text-decoration: none; font-size: var(--fs-body); font-weight: 500;
+  transition: background-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
+}
+.navItem:hover { background: var(--raised); color: var(--ink); }
+.navItem[aria-current="page"] { background: var(--raised); color: var(--ink); font-weight: 600; }
+.navItem[aria-current="page"] svg { color: var(--brand); }
+.navLabel { flex: 1 1 auto; }
+
+.foot { display: flex; align-items: center; gap: var(--space-2); border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.account {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1);
+  border: 0; border-radius: var(--radius); background: transparent; color: var(--ink); text-align: left; cursor: pointer;
+}
+.account:hover { background: var(--raised); }
+.who { display: flex; flex-direction: column; min-width: 0; }
+.who strong { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who small { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.menuToggle { display: none; }
+
+.main { min-width: 0; display: flex; flex-direction: column; }
+.content { flex: 1 1 auto; width: 100%; max-width: none; margin: 0; padding: var(--space-8) clamp(var(--space-6), 2.5vw, var(--space-10)); min-width: 0; }
+.content:focus { outline: none; }
+
+.staffBanner {
+  position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
+  padding: var(--space-3) var(--space-8); background: var(--warning); color: var(--on-brand); font-weight: 500;
+}
+.staffBanner p { flex: 1 1 320px; min-width: 0; }
+.staffBtn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-h); padding: 0 var(--space-4);
+  border-radius: var(--radius); border: 1px solid var(--on-brand); background: var(--on-brand); color: var(--warning);
+  font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+}
+[data-theme="light"] .staffBanner { background: color-mix(in srgb, var(--warning) 14%, var(--bg)); color: var(--ink); border-bottom: 2px solid var(--warning); }
+[data-theme="light"] .staffBtn { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+[data-theme="light"] .staffBtn:focus-visible { outline-color: var(--focus); }
+.staffBtn:focus-visible { outline-color: var(--on-brand); }
+
+.loadingCenter { display: flex; align-items: center; justify-content: center; min-height: 40vh; color: var(--muted); }
+
+/* ---------- ≤900: sidebar becomes a single-row top bar; nav slides down behind the Menu button ---------- */
+.navScrim { display: none; }
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .withBanner { grid-template-rows: auto auto 1fr; }
+  .sidebar {
+    position: sticky; top: 0; z-index: 30; height: auto; min-height: var(--space-16); flex-direction: row; flex-wrap: nowrap; align-items: center;
+    gap: var(--space-3); padding: var(--space-3) var(--space-6); border-right: 0; border-bottom: 1px solid var(--line); overflow: visible;
+  }
+  .withBanner .sidebar { top: var(--banner-h, 0px); height: auto; }
+  .brand { flex-direction: row; align-items: center; gap: var(--space-4); padding: 0; flex: 1 1 0; min-width: 0; }
+  .brandLink { flex: none; }
+  .context { min-width: 0; }
+  .contextLabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .contextName { font-size: var(--fs-body); line-height: var(--lh-body); }
+  .foot { flex: none; border-top: 0; padding-top: 0; }
+  .who { display: none; }
+  .account { flex: 0 0 auto; }
+  .menuToggle { display: inline-flex; }
+
+  /* Slide-down panel under the bar: overlays the page (with a scrim), scrolls on its own. */
+  .nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 2;
+    flex-direction: column; flex-wrap: nowrap; gap: var(--space-4);
+    max-height: calc(100dvh - var(--space-16) - var(--banner-h, 0px)); overflow-y: auto; overscroll-behavior: contain;
+    padding: var(--space-3) var(--space-6) var(--space-5); background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-pop);
+  }
+  .navOpen .nav { display: flex; animation: navIn var(--dur-base) var(--ease); }
+  .navGroup { flex-direction: column; }
+  .navHeading { display: block; }
+  .navItem { min-height: var(--touch-min); }
+  .navOpen .navScrim { display: block; position: fixed; inset: 0; z-index: 25; background: var(--overlay); }
+
+  .content { padding: var(--space-6); }
+  .staffBanner { padding: var(--space-3) var(--space-6); }
+}
+@keyframes navIn { from { opacity: 0; transform: translateY(calc(var(--space-2) * -1)); } to { opacity: 1; transform: none; } }
+
+/* ---------- ≤760: phones ---------- */
+@media (max-width: 760px) {
+  .sidebar, .nav { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .sidebar { gap: var(--space-2); }
+  .foot { gap: var(--space-1); }
+  .content { padding: var(--space-5) var(--space-4) var(--space-8); }
+  /* The staff banner scrolls away on phones so it doesn't eat the screen; the top bar sticks alone. */
+  .staffBanner { position: static; padding: var(--space-3) var(--space-4); gap: var(--space-3); font-size: var(--fs-label); line-height: var(--lh-label); }
+  .staffBanner p { flex-basis: 100%; }
+  .staffBtn { min-height: var(--touch-min); }
+  .withBanner .sidebar { top: 0; }
+  .withBanner .nav { max-height: calc(100dvh - var(--space-16)); }
+}
+
+/* ---------- ≤480: context sits under the logo so the bar stays one row ---------- */
+@media (max-width: 480px) {
+  .brand { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .brandLink svg { width: 80px; height: auto; }
+  .context { flex-direction: row; align-items: baseline; gap: var(--space-2); max-width: 100%; }
+  .contextLabel { flex: none; }
+  .contextName { font-size: var(--fs-label); line-height: var(--lh-label); min-width: 0; }
+  .staffBtn { width: 100%; }
+}
+
+/* ---------- Public (customer) pages ---------- */
+.public { min-height: 100vh; min-height: 100dvh; display: flex; justify-content: center; background: var(--bg); }
+.publicCol { width: 100%; max-width: var(--public-max); display: flex; flex-direction: column; min-height: 100dvh; font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); }
+.publicTop { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-5); }
+.publicMain { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.trust { padding: var(--space-5) var(--space-4) var(--space-6); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); text-align: center; border-top: 1px solid var(--line); }
+.trust a { color: var(--ink); }

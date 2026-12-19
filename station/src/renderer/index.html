@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRUTAG Encoding station</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <svg class="logo" width="93" height="26" viewBox="0 0 108 30" role="img" aria-label="iinovon TRUTAG"><circle cx="4.5" cy="4.5" r="4" fill="#66B846"/><circle cx="15.5" cy="4.5" r="4" fill="#66B846"/><rect x="1" y="11" width="7" height="19" fill="#66B846"/><rect x="12" y="11" width="7" height="19" fill="#66B846"/><text x="27" y="20" font-family="Montserrat, sans-serif" font-weight="600" font-size="17" fill="currentColor">iinovon</text><text x="27.5" y="29.5" font-family="Montserrat, sans-serif" font-weight="800" font-size="7.4" letter-spacing="0.4" fill="#66B846">TRUTAG</text></svg>
+    <span class="product">Encoding station</span>
+    <ul class="status" aria-label="Station status">
+      <li id="stReader"><span class="dot" aria-hidden="true"></span><span class="txt">Reader not found</span></li>
+      <li id="stKeys"><span class="dot" aria-hidden="true"></span><span class="txt">No batch loaded</span></li>
+      <li id="stOperator"><span class="dot" aria-hidden="true"></span><span class="txt">Not signed in</span></li>
+    </ul>
+    <button type="button" id="signOutBtn" class="st-lk" data-tip="Sign out of this station. A loaded batch run is finished first. Locked while a tag is encoding." hidden>Sign out</button>
+    <button type="button" id="themeBtn" class="icon-btn" data-tip="Switch between the dark and light theme." aria-label="Light mode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  </header>
+
+  <div id="livePolite" class="vh" aria-live="polite" aria-atomic="true"></div>
+  <div id="liveAssertive" class="vh" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Connect / revoked / sign-in -->
+  <main id="authView" class="auth" hidden>
+    <svg class="rings rings-auth" width="900" height="460" viewBox="0 0 900 460" aria-hidden="true" focusable="false"></svg>
+    <div class="auth-intro">
+      <p class="eyebrow" id="authEyebrow"></p>
+      <h1 id="authTitle" tabindex="-1"></h1>
+      <p class="lead" id="authLead"></p>
+    </div>
+    <div class="auth-panel">
+      <form id="signInForm" class="card form" novalidate hidden aria-labelledby="authTitle">
+        <div id="signInBanner" class="a-bn a-err" role="alert" hidden></div>
+        <div id="signInInfo" class="a-bn a-info" role="status" hidden></div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" data-tip="The email of your iinovon console account." type="email" autocomplete="username" spellcheck="false" aria-describedby="emailErr">
+          <span id="emailErr" class="f-err" hidden></span>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <span class="pw">
+            <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="passwordErr">
+            <button type="button" class="pw-eye" id="pwEye" data-tip="Show or hide the password you typed." aria-label="Show password" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="pw-sl" d="M4 4l16 16"/></svg></button>
+          </span>
+          <span id="passwordErr" class="f-err" hidden></span>
+        </div>
+        <div class="field">
+          <label for="code">6-digit code <span class="hint">(operators only)</span></label>
+          <input id="code" name="code" data-tip="Operators: the code from your authenticator app. Super Admins leave this empty." class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" aria-describedby="codeHint codeErr">
+          <span id="codeHint" class="hint">Operators: from your authenticator app. Super Admins leave this empty.</span>
+          <span id="codeErr" class="f-err" hidden></span>
+        </div>
+        <button type="submit" id="signInBtn" class="btn btn-primary btn-lg">Sign in</button>
+        <button type="button" id="changeStationBtn" class="st-lk auth-alt" data-tip="Connect this PC with a different station token from the iinovon console. The current token stays until the new one works.">Use a different station token</button>
+      </form>
+
+      <form id="tokenForm" class="card form" novalidate hidden aria-labelledby="authTitle">
+        <div id="tokenBanner" class="a-bn a-err" role="alert" hidden></div>
+        <div class="field">
+          <label for="token" id="tokenLabel">New station token</label>
+          <input id="token" name="token" data-tip="The stn_… token shown once when a Super Admin adds this PC under Stations." type="text" autocomplete="off" spellcheck="false" placeholder="stn_…" aria-describedby="tokenHint tokenErr">
+          <span id="tokenErr" class="f-err" hidden></span>
+        </div>
+        <span id="tokenHint" class="hint">It’s shown once, when the station is added under Stations.</span>
+        <button type="submit" id="tokenBtn" data-tip="Checks the token with the server and links this PC as an encoding station." class="btn btn-primary btn-lg">Connect station</button>
+        <button type="button" id="backToSignInBtn" class="st-lk auth-alt" data-tip="Keep the current station token and go back to sign-in." hidden>Back to sign-in</button>
+      </form>
+
+      <details id="settingsBox" class="settings">
+        <summary data-tip="The server this PC talks to, and the simulated reader option.">Station settings</summary>
+        <form id="settingsForm" class="form settings-form" novalidate>
+          <div class="field">
+            <label for="apiUrl">Server address</label>
+            <input id="apiUrl" type="url" data-tip="Address of the TRUTAG Signal API. Only change it if iinovon tells you to." autocomplete="off" spellcheck="false" aria-describedby="apiUrlHint apiUrlErr">
+            <span id="apiUrlHint" class="hint">The TRUTAG Signal API this station talks to, for example https://api.iinovontrutag.com</span>
+            <span id="apiUrlErr" class="f-err" hidden></span>
+          </div>
+          <label class="a-chk" for="simToggle" data-tip="Adds a simulated reader to the Reader list. It never touches a real tag."><input type="checkbox" id="simToggle"><span>Offer a simulated reader (demos and training only)</span></label>
+          <button type="submit" class="btn btn-outline">Save settings</button>
+        </form>
+      </details>
+    </div>
+  </main>
+
+  <!-- Signed in: state area left, control panel right -->
+  <div id="stationView" class="station" hidden>
+    <section class="stage" aria-label="Current tag">
+      <svg class="rings rings-stage" id="stageRings" width="900" height="460" viewBox="0 0 900 460" aria-hidden="true" focusable="false"></svg>
+      <div id="stage" class="stage-body"></div>
+    </section>
+    <aside class="panel" aria-label="Batch controls">
+      <form id="batchForm" class="form" novalidate>
+        <div class="field">
+          <label for="clientSel">Client</label>
+          <select id="clientSel" data-tip="Choose the client first. Only clients with open batches are listed." aria-describedby="clientErr"></select>
+          <span id="clientErr" class="f-err" hidden></span>
+        </div>
+        <div class="field">
+          <label for="batchSel">Batch</label>
+          <select id="batchSel" data-tip="This client’s open batches with tags left, shown as batch code · product." aria-describedby="batchErr"></select>
+          <span id="batchErr" class="f-err" hidden></span>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="howMany">How many</label>
+            <input id="howMany" data-tip="How many tags to encode in this run. Leave empty to do every tag left." inputmode="numeric" placeholder="All left" autocomplete="off" aria-describedby="howManyErr">
+          </div>
+          <div class="field">
+            <label for="readerSel">Reader</label>
+            <select id="readerSel" data-tip="The NFC reader that writes the tags. Can’t be changed while encoding."></select>
+          </div>
+        </div>
+        <span id="howManyErr" class="f-err" hidden></span>
+        <div id="loadBanner" class="a-bn a-err" role="alert" hidden></div>
+        <button type="submit" id="loadBtn" data-tip="Opens a run for this batch on the server. Nothing touches a tag until you press Start." class="btn btn-primary btn-xl">Load batch</button>
+        <button type="button" id="startBtn" data-tip="Start encoding. Each tag you put on the reader is written, checked and saved." class="btn btn-primary btn-xl" hidden>Start</button>
+        <button type="button" id="pauseBtn" data-tip="Stop once the current tag is done. Press Start to carry on." class="btn btn-outline btn-xl" hidden>Pause after this tag</button>
+        <button type="button" id="finishBtn" data-tip="End this run and see the summary. Tags not encoded stay in the batch for later." class="btn btn-outline btn-finish" hidden>Finish batch</button>
+        <p class="st-lock" id="stLock" hidden>Other controls unlock when this tag is saved.</p>
+      </form>
+      <details class="tagset" id="tagSettings">
+        <summary data-tip="What gets written to every tag: chip type, keys and lock settings.">Tag settings</summary>
+        <p>NTAG 424 DNA, plain label. 5 keys, unique per tag. Signed link on. Write access locked to key 3.</p>
+        <div id="simBox" class="sim" hidden>
+          <p class="sim-h">Simulated reader</p>
+          <div class="sim-row">
+            <button type="button" class="btn btn-outline btn-sm" data-sim="place">Place a simulated tag</button>
+            <button type="button" class="btn btn-outline btn-sm" data-sim="place_not_blank" data-tip="Simulates a tag that already has keys on it, so it gets set aside.">Place a tag that isn’t blank</button>
+            <div class="sim-fail">
+              <button type="button" class="btn btn-outline btn-sm" data-sim="place_fail" data-tip="Simulates a tag that fails at the step chosen next to this button.">Place a tag that fails at step</button>
+              <label class="vh" for="simStep">Step that fails</label>
+              <select id="simStep" data-tip="The step at which the simulated tag fails."><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option></select>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-sim="remove">Take the tag off</button>
+            <button type="button" class="btn btn-outline btn-sm" data-sim="unplug" id="simPlug">Unplug the reader</button>
+          </div>
+        </div>
+      </details>
+      <section id="sessionBox" class="session" hidden aria-labelledby="sessionH">
+        <h2 id="sessionH">This session</h2>
+        <ul id="logList" class="log" data-tip="Tags from this run, newest first. Set-aside tags show their chip UID."></ul>
+        <button type="button" id="exportBtn" class="st-lk" data-tip="Save this run’s serials, UIDs and results as a CSV file.">Export batch log</button>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div id="dlgBg" class="dlg-bg" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgBody">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgBody"></p>
+    <div class="dlg-act"><button type="button" id="dlgCancel" class="btn btn-outline">Cancel</button><button type="button" id="dlgOk" class="btn btn-danger"></button></div>
+  </div>
+</div>
+<div id="tip" class="tip" role="tooltip"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

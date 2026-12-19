@@ -1,0 +1,25 @@
+{
+  "name": "trutag-signal",
+  "private": true,
+  "workspaces": [
+    "packages/ntag424",
+    "server",
+    "web",
+    "station"
+  ],
+  "scripts": {
+    "dev": "concurrently -n db,api,web -c yellow,cyan,green \"npm run db -w server\" \"npm run dev -w server\" \"npm run dev -w web\"",
+    "db": "npm run db -w server",
+    "db:init": "npm run db:init -w server",
+    "seed:demo": "npm run seed:demo -w server",
+    "staff:create": "npm run staff:create -w server --",
+    "build": "npm run build -w web",
+    "start": "concurrently -n api,web -c cyan,green \"npm run start -w server\" \"npm run start -w web\"",
+    "station": "npm run start -w station",
+    "station:dist": "npm run dist -w station",
+    "test": "npm test -w packages/ntag424 && npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "trutag-station",
+  "productName": "TRUTAG Encoding Station",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TRUTAG Signal encoding station (iinovon operators)",
+  "author": "iinovon",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/engine.test.js",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "koffi": "^2.16.4",
+    "ntag424": "*"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.iinovon.trutag.station",
+    "productName": "TRUTAG Encoding Station",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "package.json",
+      "node_modules/ntag424/**",
+      "node_modules/koffi/package.json",
+      "node_modules/koffi/index.js",
+      "node_modules/koffi/indirect.js",
+      "node_modules/koffi/lib/**",
+      "node_modules/koffi/build/koffi/win32_x64/**",
+      "node_modules/koffi/build/koffi/win32_ia32/**",
+      "node_modules/koffi/build/koffi/win32_arm64/**",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/build/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "TRUTAG Encoding Station"
+    }
+  }
+}

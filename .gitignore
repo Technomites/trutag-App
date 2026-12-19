@@ -1,0 +1,9 @@
+node_modules/
+.next/
+server/.env
+web/.env*
+server/db/
+station/dist/
+station/out/
+*.log
+server/backups/

@@ -1,0 +1,136 @@
+/* Customer pages (verify.iinovontrutag.com). Phone-first; tokens only. */
+
+.page { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.body { padding: var(--space-5) var(--space-5) 0; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.bodyLg { font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); }
+.muted { color: var(--muted); }
+.small { font-size: var(--fs-label); line-height: var(--lh-label); }
+.wrap { overflow-wrap: anywhere; }
+
+/* ----------------------------------------------------------- Result header */
+.head { position: relative; overflow: hidden; padding: 0 var(--space-5) var(--space-6); background: var(--head-bg); color: var(--head-ink); }
+/* Inside the coloured block every control and the logo take the header's text colour. */
+.head { --ink: var(--head-ink); --control-border: var(--head-ink); --raised: color-mix(in srgb, var(--head-ink) 12%, transparent); --focus: var(--head-ink); }
+.headBar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--space-16); }
+.headBar > svg circle, .headBar > svg rect, .headBar > svg text { fill: currentColor; }
+.headBar button { color: var(--head-ink); }
+.clientLogo { display: block; max-height: var(--space-8); max-width: 160px; width: auto; height: auto; object-fit: contain; }
+.eyebrow { position: relative; margin-top: var(--space-8); font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); font-weight: 500; }
+.headline { position: relative; margin-top: var(--space-1); font-size: var(--fs-display); line-height: var(--lh-display); font-weight: 700; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.meaning { position: relative; margin-top: var(--space-3); max-width: 320px; font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); }
+
+.arcs { position: absolute; left: 0; bottom: -120px; width: 100%; height: auto; pointer-events: none; }
+.arcsHead { color: var(--head-ink); }
+.arcsBrand { color: var(--brand); }
+
+/* ----------------------------------------------------------- Product facts */
+.product { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+.clientName { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--green-text); }
+.productName { margin-top: var(--space-1); font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 500; overflow-wrap: anywhere; }
+.taps { flex: none; text-align: right; }
+.tapsNum { font-size: var(--fs-kpi); line-height: var(--lh-kpi); font-weight: 600; }
+.tapsLabel { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); }
+
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); }
+.fact { padding: var(--space-3) 0; border-top: 1px solid var(--line); min-width: 0; }
+.fact dt { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); }
+.fact dd { margin-top: var(--space-1); font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); font-weight: 500; overflow-wrap: anywhere; }
+
+/* ol.steps: the global reset ol[class] {padding:0; list-style:none} would otherwise drop the step numbers. */
+ol.steps { margin: 0; padding-left: var(--space-5); list-style: decimal; display: flex; flex-direction: column; gap: var(--space-3); }
+.sectionTitle { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
+
+/* ----------------------------------------------------------- Bottom actions */
+.actions {
+  position: sticky; bottom: 0; z-index: 1; margin-top: auto;
+  display: flex; gap: var(--space-2); padding: var(--space-4) var(--space-5);
+  background: var(--bg);
+  flex-wrap: wrap;
+}
+/* Side by side when both labels fit on one line; otherwise each takes a full row (no two-line button labels). */
+.actions > .action { flex: 1 1 auto; }
+.actionsCol { flex-direction: column; }
+.action {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 52px; padding: 0 var(--space-5); border-radius: var(--radius); border: 1px solid transparent;
+  font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+  text-decoration: none; transition: background var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out;
+  font-family: inherit; cursor: pointer;
+}
+.actionGrow { flex: 1 1 auto; }
+.actionBrand { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.actionBrand:hover { background: var(--brand-hover); color: var(--on-brand); }
+.actionInk { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.actionInk:hover { color: var(--bg); background: color-mix(in srgb, var(--ink) 88%, var(--bg)); }
+.actionOutline { min-height: var(--control-h-lg); background: transparent; color: var(--ink); border-color: var(--control-border); }
+.actionOutline.actionTall { min-height: 52px; }
+.actionOutline:hover { color: var(--ink); background: var(--raised); }
+
+/* ----------------------------------------------------------- Trust footer */
+.trust { padding: var(--space-3) var(--space-5) var(--space-4); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); }
+.trust strong { color: var(--ink); font-weight: 500; }
+/* 44 px tap target without making the text line taller (a 44 px inline-flex link opened a gap between the two lines). */
+.trust a { display: inline-block; padding: var(--space-3) 0; margin: calc(-1 * var(--space-3)) 0; color: var(--ink); }
+.trustTail { white-space: nowrap; }
+.trustLinks { display: flex; gap: var(--space-5); padding: var(--space-3) var(--space-5) 0; font-size: var(--fs-body); }
+.trustLinks a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+
+/* ----------------------------------------------------------- Simple pages */
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-2) var(--space-3) var(--space-5); background: var(--surface); }
+.back { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch-min); align-self: flex-start; font-size: var(--fs-body); color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--ink); }
+.title { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 600; letter-spacing: -0.02em; }
+.bigTitle { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 600; letter-spacing: -0.02em; }
+
+.tapAgain { position: relative; flex: 1 1 auto; overflow: hidden; padding: var(--space-10) var(--space-5) var(--space-16); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); min-height: 420px; }
+.tapAgain > :not(svg) { position: relative; }
+.tapAgainTitle { font-size: 38px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.tapAgainArcs { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; color: var(--brand); pointer-events: none; }
+
+.summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.summaryRight { flex: none; text-align: right; font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; color: var(--green-text); }
+
+.form { display: flex; flex-direction: column; gap: var(--space-4); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: var(--space-3); }
+.formActions { padding: var(--space-4) var(--space-5); }
+.submit { min-height: 52px; }
+.radioList { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.radioList legend { padding: 0 0 var(--space-2); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; }
+.radioRow { display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-h-lg); padding: var(--space-2) var(--space-4); border: 1px solid var(--control-border); border-radius: var(--radius); background: var(--surface); font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); cursor: pointer; }
+.radioRow:has(input:checked) { border-color: var(--green-text); }
+.radioRow input { flex: none; width: var(--space-5); height: var(--space-5); margin: 0; accent-color: var(--green-text); }
+.radioRow input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fieldError { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 500; color: var(--danger); }
+
+.done { padding: var(--space-12) var(--space-5) 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.doneMark { width: var(--space-16); height: var(--space-16); display: flex; align-items: center; justify-content: center; border-radius: var(--radius); background: var(--brand); color: var(--on-brand); }
+.doneTitle { margin-top: var(--space-2); font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.doneActions { padding: var(--space-6) var(--space-5) var(--space-4); margin-top: auto; }
+
+.helpSteps { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+.helpStep { display: grid; grid-template-columns: var(--space-10) minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4) 0; border-top: 1px solid var(--line); }
+.helpNum { font-size: 28px; line-height: 1; font-weight: 300; color: var(--green-text); }
+.helpStep strong { display: block; font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); font-weight: 500; }
+.helpStep span span { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--muted); }
+.meanings { list-style: none; margin: 0; padding: 0; }
+.meaningRow { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-2) 0; font-size: var(--fs-body); line-height: var(--lh-body); }
+.swatch { flex: none; width: 14px; height: 14px; margin-top: var(--space-1); border-radius: 2px; }
+.swGenuine { background: var(--result-genuine); }
+.swNot { background: var(--result-not-genuine); }
+.swUsed { background: var(--result-link-used); }
+
+.skeletonHead { height: 280px; background: var(--raised); }
+
+/* Phones wider than the 390 px column (e.g. 414): the coloured result block still reaches both screen edges. */
+@media (max-width: 599px) {
+  .head { box-shadow: 0 0 0 100vmax var(--head-bg); clip-path: inset(0 -100vmax); }
+}
+@media (max-width: 359px) {
+  .headline { font-size: 44px; line-height: 48px; }
+  .tapAgainTitle { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+  .actions:not(.actionsCol) { flex-direction: column; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arcs path, .tapAgainArcs path { animation: arcIn 600ms var(--ease) both; }
+}
+@keyframes arcIn { from { opacity: 0; } }

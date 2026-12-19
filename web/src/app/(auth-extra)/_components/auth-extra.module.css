@@ -1,0 +1,9 @@
+.icon {
+  width: var(--space-12); height: var(--space-12); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--tint-muted); color: var(--ink); margin-bottom: var(--space-2);
+}
+.default { background: var(--tint-muted); color: var(--ink); }
+.green { background: var(--tint-brand); color: var(--green-text); }
+.warning { background: var(--tint-warning); color: var(--warning); }
+.danger { background: var(--tint-danger); color: var(--danger); }
+.center { display: flex; justify-content: center; padding: var(--space-12) 0; }

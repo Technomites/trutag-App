@@ -1,0 +1,216 @@
+/* Local styles for the Signal pages. Tokens only (tokens.css + globals.css derived tokens). */
+
+.page { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; container: page / inline-size; }
+/* The page gap already spaces the header from the content: don't add PageHeader's own bottom margin on top. */
+.page > :first-child { margin-bottom: 0; }
+
+/* Text columns in tables (product names...) keep a readable width instead of wrapping word by word. */
+.cellWrap { display: inline-block; min-width: 8rem; max-width: 22rem; }
+/* Short columns (codes, dates, pills) size to their content instead of the table kit's 9rem text-cell minimum,
+   so tables with several of them fit their card at laptop widths (1024px) without sideways scroll. */
+.colFit { min-width: 0 !important; }
+/* Meter cell that stacks the bar above its "45 of 10,000" text when the column is narrow. */
+.colMeter { min-width: 0 !important; }
+.colMeter .meter { flex-wrap: wrap; row-gap: var(--space-1); column-gap: var(--space-3); }
+
+/* ---------- Meter ---------- */
+.meter { display: inline-flex; align-items: center; gap: var(--space-3); white-space: nowrap; }
+.meterTrack { display: inline-block; width: 72px; height: 4px; border-radius: var(--radius-pill); background: var(--line); overflow: hidden; flex-shrink: 0; }
+.meterFill { display: block; height: 100%; background: var(--brand); border-radius: var(--radius-pill); }
+.meterFillWarn { display: block; height: 100%; background: var(--warning); border-radius: var(--radius-pill); }
+/* Any non-zero value stays visible: e.g. 150 of 10,000 key-batch tags would otherwise be a sub-pixel sliver. */
+.meterFillSome { min-width: 6px; }
+.meterText { font-variant-numeric: tabular-nums; }
+
+/* ---------- Overview ---------- */
+.headActions { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.needs { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-3) var(--space-4); padding: var(--space-5) var(--space-6); border: 1px solid var(--danger); border-radius: var(--radius); background: var(--tint-danger); }
+.needsIcon { color: var(--danger); display: inline-flex; height: var(--lh-h3); align-items: center; }
+.needsBody { min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.needsTitle { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
+.needsCount { color: var(--danger); font-weight: 400; margin-left: var(--space-1); }
+.needsActions { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+.kpis3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.split { display: flex; gap: var(--space-1); height: 4px; margin-top: var(--space-4); border-radius: var(--radius-pill); overflow: hidden; }
+.splitGenuine { background: var(--result-genuine); }
+.splitNot { background: var(--result-not-genuine); }
+.splitUsed { background: var(--result-link-used); }
+.splitEmpty { background: var(--line); flex: 1; }
+.splitLegend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-2); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); }
+.liveDot { display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--brand); margin-right: var(--space-2); }
+.liveTitle { display: inline-flex; align-items: center; }
+.kpiSkel { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+
+.kpis3 > * { min-width: 0; }
+@container page (max-width: 860px) {
+  .kpis3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .needs { grid-template-columns: auto minmax(0, 1fr); }
+  .needsActions { grid-column: 2; }
+}
+@container page (max-width: 520px) {
+  .kpis3 { grid-template-columns: 1fr; }
+  .needs { padding: var(--space-4); gap: var(--space-3); }
+  /* Phones: the period toggle and New batch each take a full row, like the primary buttons on other pages. */
+  .headActions { flex: 1 1 100%; }
+  .headActions > * { flex: 1 1 100%; }
+  .headActions > * > [role="radiogroup"] { flex: 1 1 auto; }
+  .headActions > * > [role="radiogroup"] > * { flex: 1 1 0; }
+}
+
+/* ---------- Product edit ---------- */
+/* Capped so the form fields don't stretch across very wide screens and the phone preview stays beside them; left-aligned. */
+.editLayout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-8); align-items: start; max-width: 1520px; }
+.editMain { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+.fieldsGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.span3 { grid-column: 1 / -1; }
+.sectionTitle { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; margin-bottom: var(--space-4); }
+.sectionSub { color: var(--muted); font-size: var(--fs-label); font-weight: 400; }
+.detailRow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; gap: var(--space-2); align-items: start; }
+.detailRows { display: flex; flex-direction: column; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; list-style: none; clear: both; }
+/* A fieldset legend sits on the card's top border by default: float it so it lays out inside the card like the other section titles. */
+.legendInside { float: left; width: 100%; padding: 0; }
+.detailBtns { display: flex; gap: var(--space-1); }
+.formFoot { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.formFootEnd { margin-left: auto; }
+.preview { position: sticky; top: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.previewHead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); flex-wrap: wrap; }
+.previewTitle { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
+/* The app Select (hidden label) beside the preview title; wide enough for "Not genuine". */
+.previewSelect { width: auto; min-width: 10.5rem; flex: 0 0 auto; }
+.phone { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.phoneHead { padding: var(--space-4); color: var(--on-brand); }
+.phoneHeadGenuine { background: var(--result-genuine); }
+.phoneHeadNot { background: var(--result-not-genuine); }
+.phoneEyebrow { font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.phoneWord { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 700; }
+.phoneBody { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.phoneBrand { font-size: var(--fs-caption); color: var(--green-text); }
+.phoneName { font-size: var(--fs-body); font-weight: 500; overflow-wrap: anywhere; }
+.phoneFacts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-3); }
+.phoneFacts > div { padding: var(--space-2) 0; border-top: 1px solid var(--line); min-width: 0; }
+.phoneFacts dt { font-size: var(--fs-caption); color: var(--muted); }
+.phoneFacts dd { font-size: var(--fs-label); overflow-wrap: anywhere; }
+.phoneBtns { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.phoneBtnMain { flex: 1; text-align: center; padding: var(--space-2); border-radius: var(--radius); background: var(--brand); color: var(--on-brand); font-size: var(--fs-caption); }
+.phoneBtnAlt { text-align: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius); border: 1px solid var(--control-border); font-size: var(--fs-caption); }
+
+@container page (max-width: 980px) {
+  .editLayout { grid-template-columns: 1fr; gap: var(--space-6); }
+  .preview { position: static; max-width: 420px; width: 100%; }
+}
+@container page (max-width: 600px) {
+  .fieldsGrid { grid-template-columns: 1fr; }
+  .detailRow { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+  .detailRow:last-child { padding-bottom: 0; border-bottom: 0; }
+  .detailRow > :first-child, .detailRow > :nth-child(2) { grid-column: 1 / -1; }
+  .detailBtns { grid-column: 1 / -1; justify-content: flex-end; }
+  .detailRows { gap: var(--space-3); }
+  .formFootEnd { margin-left: 0; }
+}
+
+/* ---------- Batches ---------- */
+.newBatch { border: 1px solid var(--brand); border-radius: var(--radius); background: var(--surface); padding: var(--space-5) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+.newBatchHead { display: flex; align-items: baseline; gap: var(--space-2) var(--space-3); flex-wrap: wrap; }
+.newBatchHead h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
+/* Wide: one row. Medium: 4 columns, buttons beside the last fields. Narrow: 3 columns, then 1. */
+.newBatchGrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: var(--space-3); align-items: start; }
+.newBatchBtns { display: flex; align-items: center; gap: var(--space-2); padding-top: calc(var(--lh-label) + var(--space-2)); }
+@container page (max-width: 1400px) {
+  .newBatchGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .newBatchBtns { grid-column: span 2; }
+}
+@container page (max-width: 880px) {
+  .newBatchGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .newBatchBtns { padding-top: 0; grid-column: 1 / -1; }
+}
+@container page (max-width: 560px) {
+  .newBatchGrid { grid-template-columns: 1fr; }
+  .newBatch { padding: var(--space-4); }
+}
+.strong { font-weight: 600; }
+
+/* ---------- Tag detail ---------- */
+.serialTitle { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: 300; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.tagSub { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; color: var(--muted); }
+/* 1px gaps over a line-coloured background draw the dividers, so they stay right whatever the column count. */
+.facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--line); overflow: hidden; }
+.facts > div { padding: var(--space-4); min-width: 0; background: var(--surface); display: flex; flex-direction: column; gap: var(--space-1); }
+.facts dt { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); }
+.facts dd { margin: 0; font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); overflow-wrap: anywhere; }
+@container page (max-width: 1040px) {
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container page (max-width: 520px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div { padding: var(--space-3); }
+  .facts dd { font-size: var(--fs-body); line-height: var(--lh-body); }
+  .serialTitle { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+}
+.h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
+
+/* ---------- Alerts ---------- */
+.alertCard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; overflow: hidden; }
+.alertBulk { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
+.alertList { list-style: none; margin: 0; padding: 0; }
+.alertItem { display: flex; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-4); border-bottom: 1px solid var(--line); }
+.alertItem:last-child { border-bottom: 0; }
+.alertMain { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.alertTitleRow { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.alertTitle { font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); font-weight: 500; overflow-wrap: anywhere; }
+.alertMeta { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); overflow-wrap: anywhere; }
+.alertActions { display: flex; gap: var(--space-2); flex-wrap: wrap; flex-shrink: 0; }
+.checkBox { width: 20px; height: 20px; accent-color: var(--brand); margin: 0; flex-shrink: 0; }
+.checkHit { display: inline-flex; align-items: center; justify-content: flex-start; min-width: var(--touch-min); min-height: var(--touch-min); margin: calc((20px - var(--touch-min)) / 2) 0; cursor: pointer; flex-shrink: 0; align-self: center; }
+@container page (max-width: 720px) {
+  /* Checkbox stays beside the text; the buttons drop under the text. */
+  .alertItem { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .alertItem > .alertMain:first-child, .alertItem > .alertActions:first-child { grid-column: 1 / -1; }
+  .checkHit { align-self: start; align-items: flex-start; margin: 0; padding-top: 3px; }
+  .alertActions { grid-column: 2; }
+  .alertItem > .alertMain:first-child ~ .alertActions { grid-column: 1 / -1; }
+}
+@container page (max-width: 440px) {
+  .alertItem > .alertActions { grid-column: 1 / -1; }
+  .alertActions > * { flex: 1 1 auto; }
+}
+@container page (max-width: 520px) {
+  .cellWrap { min-width: 7.5rem; }
+}
+.skelLine { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border-bottom: 1px solid var(--line); }
+
+/* ---------- Key batches ---------- */
+.note { display: flex; gap: var(--space-3); align-items: flex-start; max-width: 760px; padding: var(--space-4) var(--space-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
+.noteIcon { color: var(--green-text); margin-top: 2px; flex-shrink: 0; display: inline-flex; }
+.kbForm { display: flex; flex-direction: column; gap: var(--space-5); max-width: 760px; }
+.kbFoot { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.kbFootNote { margin-left: auto; color: var(--muted); font-size: var(--fs-label); }
+@media (max-width: 700px) { .kbFootNote { margin-left: 0; } }
+
+/* ---------- Misc ---------- */
+.mutedText { color: var(--muted); }
+/* Two stacked short lines in a table cell: main value, then a muted caption (e.g. key batch code over its label type). */
+.twoLine { display: flex; flex-direction: column; align-items: flex-start; color: var(--muted); }
+.twoLine > :last-child:not(:first-child) { font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.dialogFields { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-4); }
+.warrantyGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); }
+.warrantyGrid dt { font-size: var(--fs-caption); color: var(--muted); }
+.warrantyGrid dd { overflow-wrap: anywhere; }
+.liveHead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-4) var(--space-4) var(--space-2); }
+.fieldset { margin: 0; min-width: 0; }
+.checkAll { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--touch-min); cursor: pointer; }
+
+/* Product categories: dialog form, inline "New category" link next to a field label. */
+.dialogForm { display: grid; gap: var(--space-4); }
+.labelLink { font: inherit; font-size: var(--text-sm, 0.8125rem); font-weight: 500; color: var(--accent, var(--brand)); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.labelLink:hover { text-decoration-thickness: 2px; }
+
+/* Product categories: dialog form; small link-style button beside a field label ("New category"). */
+.dialogForm { display: grid; gap: var(--space-4); }
+.labelLink { font: inherit; font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.labelLink:hover { color: var(--green-text); }
+.nameButton { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.nameButton:hover { color: var(--green-text); text-decoration: underline; text-underline-offset: 3px; }
+.hintLinks { display: inline-flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.hintLinks .labelLink, .hintLinks a { font-size: inherit; line-height: inherit; }

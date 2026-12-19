@@ -1,0 +1,158 @@
+/* Super Admin console page styles. Tokens only (web/src/app/tokens.css + globals.css). */
+
+.page { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+.page > :first-child { margin-bottom: 0; }
+.section { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.sectionHead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.sectionText { color: var(--muted); font-size: var(--fs-body); line-height: var(--lh-body); }
+
+/* Two-line name cell: name + muted second line (email / code). */
+/* break-word (not anywhere) so table columns size to whole words and names don't split mid-word. */
+.who { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.whoEnd { align-items: flex-end; }
+.whoName { font-weight: 500; overflow-wrap: break-word; }
+.whoSub { color: var(--muted); font-size: var(--fs-caption); line-height: var(--lh-caption); overflow-wrap: break-word; }
+.self { color: var(--muted); font-weight: 400; }
+.wrap { overflow-wrap: anywhere; }
+/* Long free-text table cells (audit detail, device names): keep a readable width; the table scrolls instead. */
+.detailCell { display: block; min-width: 220px; overflow-wrap: break-word; }
+.deviceCell { min-width: 150px; }
+
+/* Container query hosts: inner grids collapse by the width they actually get, not the viewport. */
+.cq { container-type: inline-size; }
+/* Two cards side by side only when each gets ~440px; otherwise stacked. */
+.cards2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--space-6); max-width: 1240px; } /* form cards stop growing on wide screens */
+.cards2 > * { min-width: 0; }
+.cardsTop { align-items: start; }
+:global(.form-grid).scheduleGrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); max-width: 800px; }
+.dim { opacity: 0.7; }
+
+.swatch {
+  display: inline-block; width: 16px; height: 16px; border-radius: var(--space-1);
+  border: 1px solid var(--control-border); vertical-align: middle; margin-right: var(--space-2); flex-shrink: 0;
+}
+.themeCell { display: inline-flex; align-items: center; gap: 0; }
+.themeCell > :first-child { flex: none; }
+
+/* Encoding summary */
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: var(--space-4); margin: 0; }
+.dl > div { border-top: 1px solid var(--line); padding-top: var(--space-3); min-width: 0; }
+.dl dt { color: var(--muted); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.dl dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* Client page header */
+.clientHead { display: flex; align-items: flex-start; gap: var(--space-4); flex-wrap: wrap; justify-content: space-between; }
+.clientId { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+.clientLogo {
+  width: 64px; height: 64px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--surface);
+  display: grid; place-items: center; overflow: hidden; font-size: var(--fs-h3); font-weight: 600; flex-shrink: 0;
+}
+.clientLogo img { width: 100%; height: 100%; object-fit: contain; }
+.clientMeta { color: var(--muted); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.clientMeta strong { color: var(--ink); }
+/* Client page header: the title block keeps at least ~28rem before the action buttons wrap below it. */
+.detailHeader { display: contents; }
+.detailHeader > header > div:first-child { flex-basis: 28rem; }
+
+/* Theme card: text left, controls right */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-6); }
+.controls { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.themeFoot { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+.note { color: var(--muted); font-size: var(--fs-label); line-height: var(--lh-label); }
+.noteWarn { color: var(--warning); font-weight: 500; }
+
+/* Wizard */
+.wizard { display: grid; grid-template-columns: 200px minmax(0, var(--form-wide)); gap: var(--space-8); align-items: start; }
+.wizardPanel { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; container-type: inline-size; }
+.wizardPanel h2:focus { outline: none; }
+.themeGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: var(--space-6); align-items: start; }
+.reviewList { display: grid; gap: 0; margin: 0; }
+.reviewList > div { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.reviewList dt { color: var(--muted); }
+.reviewList dd { margin: 0; overflow-wrap: anywhere; display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+
+/* Customer result preview */
+.preview {
+  margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface);
+  display: flex; flex-direction: column; max-width: 300px; width: 100%;
+}
+.preview figcaption { padding: 0 var(--space-4) var(--space-4); }
+.previewLogo { padding: var(--space-3) var(--space-4); display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); }
+.previewLogo img { max-height: 32px; max-width: 140px; object-fit: contain; }
+.previewHead { background: var(--pv-bg); color: var(--pv-fg); padding: var(--space-5) var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); }
+.previewEyebrow { font-size: var(--fs-overline); line-height: var(--lh-overline); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.previewTitle { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 700; }
+.previewText { font-size: var(--fs-label); line-height: var(--lh-label); }
+.previewBody { padding: var(--space-4); }
+.previewBtn {
+  display: flex; align-items: center; justify-content: center; min-height: var(--control-h); border-radius: var(--radius);
+  background: var(--pv-bg); color: var(--pv-fg); font-weight: 700; font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+/* One-time token */
+.token {
+  display: block; padding: var(--space-4); border: 1px dashed var(--control-border); border-radius: var(--radius);
+  background: var(--raised); overflow-wrap: anywhere; word-break: break-all; font-size: var(--fs-body-lg); line-height: var(--lh-body-lg);
+  user-select: all;
+}
+
+/* Temporary password row */
+.pwRow { display: flex; gap: var(--space-2); align-items: flex-end; flex-wrap: wrap; }
+.pwRow > :first-child { flex: 1 1 220px; min-width: 0; }
+
+.formNarrow { max-width: var(--form-max); display: flex; flex-direction: column; gap: var(--space-5); }
+/* Create forms with short fields: two per row (.form-grid) up to a comfortable width, one column below 900px. */
+.formWide { max-width: var(--form-wide); display: flex; flex-direction: column; gap: var(--space-5); }
+.dialogForm { display: flex; flex-direction: column; gap: var(--space-4); }
+
+/* Stand-alone page (reset link) */
+.solo { min-height: 100dvh; display: grid; place-items: center; padding: var(--space-6) var(--space-4); background: var(--bg); }
+.soloCard { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: var(--space-5); }
+
+/* Wide theme card: text column stops at a readable width so the controls sit next to the preview. */
+@container (min-width: 1200px) {
+  .split { grid-template-columns: minmax(0, 520px) minmax(0, 1fr); }
+}
+@container (max-width: 620px) {
+  .themeGrid { grid-template-columns: 1fr; }
+}
+@container (max-width: 720px) {
+  .split { grid-template-columns: 1fr; }
+}
+@container (max-width: 440px) {
+  .cq :global(.form-grid) { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .split, .wizard, .themeGrid { grid-template-columns: 1fr; }
+  .wizard { gap: var(--space-6); }
+}
+@media (max-width: 480px) {
+  .preview { max-width: none; }
+}
+@media (max-width: 480px) {
+  .reviewList > div { grid-template-columns: 1fr auto; }
+  .reviewList dt { grid-column: 1 / -1; }
+}
+
+/* Keeps a visually-hidden child inside its table's scroll area (otherwise it widens the page on phones). */
+.anchor { position: relative; }
+
+/* Audit: the Action cell is a button that opens the detail drawer; keep wrapped text aligned like the other cells. */
+.cellButton { text-align: left; }
+
+/* Cells with short values (codes, names) skip the 9rem text-cell minimum, leaving room for row action buttons. */
+.fitCell { min-width: 0 !important; }
+/* Audit "Action" (a few words over its area): narrower than the 9rem text minimum, wide enough that two-word actions stay on one line. */
+.colAction { min-width: 8rem !important; }
+
+/* Small inline copy button next to a value (e.g. station name). */
+.copyInline {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 24px; height: 24px; padding: 0; margin-left: 2px;
+  border: 1px solid transparent; border-radius: var(--radius-sm, 6px);
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.copyInline:hover { color: var(--ink); border-color: var(--line, currentColor); }
+.copyInline:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+.tokenLine { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.tokenLine .mono { overflow-wrap: anywhere; }
